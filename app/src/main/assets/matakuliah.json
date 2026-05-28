@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1",
+    "nama": "Pemrograman Mobile II",
+    "informasi": "Mata kuliah yang membahas pengembangan aplikasi Android menggunakan Kotlin, mencakup UI, API, dan database lokal.",
+    "kontak": "dosen.mobile@kampus.ac.id"
+  },
+  {
+    "id": "2",
+    "nama": "Basis Data",
+    "informasi": "Mata kuliah yang membahas perancangan dan implementasi database relasional menggunakan SQL dan normalisasi data.",
+    "kontak": "dosen.basdat@kampus.ac.id"
+  },
+  {
+    "id": "3",
+    "nama": "Pemrograman Web",
+    "informasi": "Mata kuliah yang membahas pengembangan aplikasi berbasis web menggunakan HTML, CSS, JavaScript, dan framework modern.",
+    "kontak": "dosen.web@kampus.ac.id"
+  },
+  {
+    "id": "4",
+    "nama": "Jaringan Komputer",
+    "informasi": "Mata kuliah yang membahas konsep jaringan komputer, protokol komunikasi, dan keamanan jaringan.",
+    "kontak": "dosen.jarkom@kampus.ac.id"
+  },
+  {
+    "id": "5",
+    "nama": "Kecerdasan Buatan",
+    "informasi": "Mata kuliah yang membahas konsep AI, machine learning, dan implementasi algoritma cerdas dalam aplikasi nyata.",
+    "kontak": "dosen.ai@kampus.ac.id"
+  }
+]
