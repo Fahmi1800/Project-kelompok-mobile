@@ -4,18 +4,25 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.kelompok2.infomatakuliah.adapter.MataKuliahAdapter
 import com.kelompok2.infomatakuliah.util.CacheManager
-import com.kelompok2.infomatakuliah.util.DataLoader
 import com.kelompok2.infomatakuliah.util.ErrorHandler
+import com.kelompok2.infomatakuliah.util.RetrofitClient
+import com.kelompok2.infomatakuliah.util.ApiService
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var rvMataKuliah : RecyclerView
     private lateinit var tvStatus     : TextView
     private lateinit var btnAmbilData : Button
+
+    private val apiService by lazy {
+        RetrofitClient.instance.create(ApiService::class.java)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,25 +44,26 @@ class MainActivity : AppCompatActivity() {
 
     private fun ambilData() {
         if (ErrorHandler.isOnline(this)) {
-            // Mode Online: baca dari JSON lokal
-            try {
-                val data = DataLoader.loadFromAssets(this)
+            // Mode Online: ambil dari API
+            lifecycleScope.launch {
+                try {
+                    val data = apiService.getMataKuliah()
 
-                // Simpan ke cache
-                CacheManager.saveCache(this, data)
+                    // Simpan ke cache
+                    CacheManager.saveCache(this@MainActivity, data)
 
-                // Tampilkan di RecyclerView
-                rvMataKuliah.adapter = MataKuliahAdapter(this, data)
+                    // Tampilkan di RecyclerView
+                    rvMataKuliah.adapter = MataKuliahAdapter(this@MainActivity, data)
 
-                // Update status
-                ErrorHandler.updateStatus(tvStatus, "Online - Data berhasil dimuat", true)
+                    // Update status
+                    ErrorHandler.updateStatus(tvStatus, "Online - Data berhasil dimuat", true)
 
-            } catch (e: Exception) {
-                val pesanError = ErrorHandler.handleException(e)
-                ErrorHandler.showToastError(this, pesanError)
-                ErrorHandler.updateStatus(tvStatus, "Error: $pesanError", false)
+                } catch (e: Exception) {
+                    val pesanError = ErrorHandler.handleException(e)
+                    ErrorHandler.showToastError(this@MainActivity, pesanError)
+                    ErrorHandler.updateStatus(tvStatus, "Error: $pesanError", false)
+                }
             }
-
         } else {
             // Mode Offline: tampilkan cache
             val cache = CacheManager.loadCache(this)
